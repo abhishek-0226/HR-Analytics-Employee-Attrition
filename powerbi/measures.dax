@@ -1,0 +1,19 @@
+-- Create these measures in Power BI after importing the CSV as Employees.
+Total Employees = COUNTROWS(Employees)
+
+Attrition Count =
+CALCULATE(COUNTROWS(Employees), Employees[Attrition] = "Yes")
+
+Active Employees =
+CALCULATE(COUNTROWS(Employees), Employees[Attrition] = "No")
+
+Attrition Rate =
+DIVIDE([Attrition Count], [Total Employees], 0)
+
+Average Monthly Income =
+AVERAGE(Employees[MonthlyIncome])
+
+Average Years at Company =
+AVERAGE(Employees[YearsAtCompany])
+
+-- Format Attrition Rate as Percentage.
